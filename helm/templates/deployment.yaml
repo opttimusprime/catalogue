@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: catalogue
-          image: "717090908085.dkr.ecr.us-east-1.amazonaws.com/roboshop/catalogue@{{ required "image.digest is required" .Values.image.digest }}"
+          image: "717090908085.dkr.ecr.ap-southeast-2.amazonaws.com/roboshop/catalogue@{{ required "image.digest is required" .Values.image.digest }}"
           imagePullPolicy: IfNotPresent
 
           ports:

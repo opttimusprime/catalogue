@@ -3,7 +3,7 @@ namespace: catalogue
 replicaCount: 2
 
 image:
-  repository: 717090908085.dkr.ecr.us-east-1.amazonaws.com/roboshop/catalogue
+  repository: 717090908085.dkr.ecr.ap-southeast-2.amazonaws.com/roboshop/catalogue
   tag: "latest"
   digest: ""
   pullPolicy: IfNotPresent
