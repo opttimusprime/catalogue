@@ -5,3 +5,28 @@ npm-debug.log
 coverage/
 dist/
 build/
+
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Terraform plan files
+*tfplan
+*destroyplan
+*.tfplan
+
+# Variable files
+*.tfvars.json
+
+# Sensitive/override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+
+# Terraform saved plans
+*_plan
