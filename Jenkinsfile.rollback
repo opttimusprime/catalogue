@@ -17,7 +17,7 @@ pipeline {
 
     environment {
         AWS_REGION    = 'ap-southeast-2'
-        ECR_REGISTRY  = '717090908085.dkr.ecr.ap-southeast-2.amazonaws.com'
+        ECR_REGISTRY  = '072128243585.dkr.ecr.ap-southeast-2.amazonaws.com'
         ECR_REPO      = 'roboshop/catalogue'
 
         EKS_CLUSTER   = 'roboshop-dev-eks'
