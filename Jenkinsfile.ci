@@ -54,31 +54,31 @@ pipeline {
             }
         }
 
-        // stage('SonarQube Scan') {
-        //     steps {
-        //         script {
-        //             def scannerHome = tool 'SonarScanner'
+        stage('SonarQube Scan') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
 
-        //             withSonarQubeEnv('SonarQube') {
-        //                 sh """
-        //                     ${scannerHome}/bin/sonar-scanner \
-        //                     -Dsonar.projectKey=catalogue \
-        //                     -Dsonar.projectName=catalogue \
-        //                     -Dsonar.sources=. \
-        //                     -Dsonar.exclusions=node_modules/**,coverage/**
-        //                 """
-        //             }
-        //         }
-        //     }
-        // }
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            "${scannerHome}/bin/sonar-scanner" \
+                                -Dsonar.projectKey=roboshop-catalogue \
+                                -Dsonar.projectName=roboshop-catalogue \
+                                -Dsonar.sources=. \
+                                '-Dsonar.exclusions=node_modules/**,coverage/**'
+                        """
+                    }
+                }
+            }
+        }
 
-        // stage('Quality Gate') {
-        //     steps {
-        //         timeout(time: 5, unit: 'MINUTES') {
-        //             waitForQualityGate abortPipeline: true
-        //         }
-        //     }
-        // }
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
 
         stage('Docker Build') {
             steps {
